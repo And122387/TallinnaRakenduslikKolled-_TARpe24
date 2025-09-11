@@ -1,27 +1,27 @@
-﻿using TallinnaRakenduslikKolledšTARpe24.Models;
+﻿using System;
+using TallinnaRakenduslikKolledz.Models;
 
-namespace TallinnaRakenduslikKolledšTARpe24.Data
+public class DbInitalizer
 {
-    public class DbInitializer
+    public static void Initalize(SchoolContext context)
     {
-        public static void Initialize(SchoolContext context)
+        context.Database.EnsureCreated();
+        if (!context.Students.Any())
         {
-            context.Database.EnsureCreated();
-            if (context.Students.Any())
+            return;
+        }
+        var Students = new Student[]
+        {
+            new Student
             {
-                return;
+
+            FirstName = "George",
+            LastName = "Teemus",
+            EnrollmentDate = DateTime.Now,
+
             }
 
-            var students = new Student[]
-            {
-                new Student
-                {
-                    FirstName = "George",
-                    LastName = "Teemus",
-                    EnrollmentDate = DateTime.Now,
-                }
-            };
-        }
-
+        };
     }
+
 }
